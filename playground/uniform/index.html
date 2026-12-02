@@ -336,12 +336,15 @@
       // tidy: tops and shoes in rows on the left, pants on the right, all upright
       const scatter = () => {
         const by = c => pieces.filter(el => el.dataset.cat === c), put = (el, x, y) => { HOME.set(el, [x, y, 0]); el.left = x < 50; };
-        if (R().width < 600) {   // a phone's taller room: pants in two columns on the right, every shoe along the foot
-          by('tops').forEach((el, i) => put(el, [9, 25][i % 2], [10, 29, 48][Math.floor(i / 2)]));
-          by('bottoms').forEach((el, i) => i < 6 ? put(el, [76, 92][i % 2], [16, 42, 68][Math.floor(i / 2)]) : put(el, 17, 70));
-          by('shoes').forEach((el, i) => put(el, i < 3 ? 6 + i * 11 : 64 + (i - 3) * 10.5, 92));
+        if (R().width < 600) {   // a phone's taller room
+          // fewer pieces on a phone: four tops, four pants, four shoes
+          const keep = (c, n) => by(c).filter((el, i) => { el.hidden = i >= n; return i < n; });
+          keep('tops', 4).forEach((el, i) => put(el, [10, 26][i % 2], [16, 44][Math.floor(i / 2)]));
+          keep('bottoms', 4).forEach((el, i) => put(el, [75, 91][i % 2], [20, 54][Math.floor(i / 2)]));
+          keep('shoes', 4).forEach((el, i) => put(el, [9, 23, 77, 91][i], 86));
           return;
         }
+        pieces.forEach(el => el.hidden = false);
         by('tops').forEach((el, i) => put(el, [10, 25][i % 2], [14, 39, 64][Math.floor(i / 2)]));
         by('shoes').slice(0, 4).forEach((el, i) => put(el, 6 + i * 7.6, 87));
         by('bottoms').forEach((el, i) => put(el, 70 + (i % 4) * 8.5, [22, 59][Math.floor(i / 4)]));
@@ -368,7 +371,7 @@
       const ready = () => { const full = NEED.every(c => slots[c].piece); snap.disabled = !full; hint.textContent = full ? 'Ready. Save it!' : 'Drag a piece to the middle, or click it'; };
       const layout = () => {
         if (!HOME.size) scatter();
-        pieces.forEach(el => el.hung ? hang(el, el.hung) : toPile(el));
+        pieces.forEach(el => el.hidden ? 0 : el.hung ? hang(el, el.hung) : toPile(el));
       };
       pieces.forEach(el => {
         el.addEventListener('pointerdown', e => {

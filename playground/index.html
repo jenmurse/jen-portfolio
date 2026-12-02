@@ -60,8 +60,17 @@
     .pk-un.on img { animation: drop .5s cubic-bezier(.2,0,0,1) forwards; }
     .pk-un.on img:nth-child(2) { animation-delay: .08s; } .pk-un.on img:nth-child(3) { animation-delay: .16s; } .pk-un.on img:nth-child(4) { animation-delay: .24s; } .pk-un.on img:nth-child(5) { animation-delay: .32s; }
     @keyframes drop { from { opacity: 0; transform: translate(-50%, -110%) rotate(calc(var(--t) * -1)); } to { opacity: 1; transform: translate(-50%, -50%) rotate(var(--t)); } }
-    .pk-cl { width: min(15vw, 210px); box-shadow: 0 24px 50px rgba(0,0,0,0.22); }   /* the Reel, small */
-    .pk-cl video { width: 100%; aspect-ratio: 9 / 16; display: block; background: #121211; }
+    /* Closet's landing, small: the five words take turns, each showing its pictures */
+    .pk-cl { width: min(24vw, 330px); background: #F4F4F2; padding: 18px 20px 20px; box-shadow: 0 24px 50px rgba(0,0,0,0.16); color: #121211; }
+    .cl-w { display: flex; align-items: flex-end; gap: 10px; font-size: 2.3rem; font-weight: 500; letter-spacing: -0.05em; line-height: 1.02; color: #c9c9c5; }
+    .cl-w b { font-weight: 500; }
+    .cl-s { display: flex; gap: 3px; padding-bottom: 0.14em; }
+    .cl-s img { width: 0.62em; height: 0.82em; object-fit: cover; display: block; clip-path: inset(100% 0 0 0); }
+    .cl-w { transition: color .35s; } .cl-w.act { color: #121211; }
+    .cl-s img { transition: clip-path .5s cubic-bezier(.2,0,0,1); }
+    .cl-w.act .cl-s img { clip-path: inset(0 0 0 0); }
+    .cl-w.act .cl-s img:nth-child(2) { transition-delay: .06s; } .cl-w.act .cl-s img:nth-child(3) { transition-delay: .12s; } .cl-w.act .cl-s img:nth-child(4) { transition-delay: .18s; }
+    
     .pk-gm { width: min(24vw, 330px); background: #fff; padding: 18px 20px; box-shadow: 0 24px 50px rgba(0,0,0,0.16); color: #0A0A0A; }
     .g-k { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: var(--mono-tracking); text-transform: uppercase; color: #2F8B33; }
     .g-t { font-size: calc(var(--fs-list) * 1.2); margin: 2px 0 10px; transition: color .3s; }
@@ -86,7 +95,7 @@
     .row .inline { display: none; }
     .row .inline video, .row .inline img { width: 100%; display: block; }
     @media (hover: none), (max-width: 680px) {
-      .inline-piece.pk-un { width: 100%; } .inline-piece.pk-gm { width: 100%; box-shadow: none; } .inline-piece.pk-cobo { box-shadow: none; } .inline-piece.pk-cl { width: 60%; margin: 0 auto; box-shadow: none; }
+      .inline-piece.pk-un { width: 100%; } .inline-piece.pk-gm { width: 100%; box-shadow: none; } .inline-piece.pk-cobo { box-shadow: none; } .inline-piece.pk-cl { width: 100%; box-shadow: none; }
       .also { grid-template-columns: 1fr; row-gap: var(--space-20); } .also > h2, .log { grid-column: 1 / -1; }
       .also { margin-top: var(--space-80); }
       .log li { grid-template-columns: 1fr auto; row-gap: 4px; } .log .nm { grid-column: 1; grid-row: 1; } .log .when { grid-column: 2; grid-row: 1; color: var(--sub); }
@@ -127,20 +136,20 @@
     </section>
 
     <ol class="index" aria-label="Projects">
+      <li class="row" data-peek="cl"><a href="/playground/closet/">
+        <div class="side"><span class="n">01</span><span class="kind">Claude skill</span><span class="kind">Nov 2026</span></div><h2>Closet</h2>
+        <div class="inline" aria-hidden="true"></div>
+      </a></li>
       <li class="row" data-peek="cobo"><a href="/playground/cobo-visuals/">
-        <div class="side"><span class="n">01</span><span class="kind">Real-time shaders</span><span class="kind">2026</span></div><h2>Cobo Visuals</h2>
+        <div class="side"><span class="n">02</span><span class="kind">Real-time shaders</span><span class="kind">Sep 2026</span></div><h2>Cobo Visuals</h2>
         <div class="inline" aria-hidden="true"></div>
       </a></li>
       <li class="row" data-peek="un"><a href="/playground/uniform/">
-        <div class="side"><span class="n">02</span><span class="kind">iOS app</span><span class="kind">2026</span></div><h2>Uniform</h2>
-        <div class="inline" aria-hidden="true"></div>
-      </a></li>
-      <li class="row" data-peek="cl"><a href="/playground/closet/">
-        <div class="side"><span class="n">03</span><span class="kind">Claude skill</span><span class="kind">2026</span></div><h2>Closet</h2>
+        <div class="side"><span class="n">03</span><span class="kind">iOS app</span><span class="kind">Jul 2026</span></div><h2>Uniform</h2>
         <div class="inline" aria-hidden="true"></div>
       </a></li>
       <li class="row" data-peek="gm"><a href="/playground/good-measure/">
-        <div class="side"><span class="n">04</span><span class="kind">Web app</span><span class="kind">2026</span></div><h2>Good Measure</h2>
+        <div class="side"><span class="n">04</span><span class="kind">Web app</span><span class="kind">Feb 2026</span></div><h2>Good Measure</h2>
         <div class="inline" aria-hidden="true"></div>
       </a></li>
     </ol>
@@ -169,7 +178,7 @@
       <img src="/playground/uniform/closet/tops__ccb91492541a70d8291c6ce2595c469e.webp" alt="" style="left:58%; top:84%; width:26%; --t:10deg">
       <img src="/playground/uniform/closet/bottoms__5a1ac27f2dc56a70efdf9a3cf5260c10.webp" alt="" style="left:46%; top:50%; width:22%; --t:-3deg">
     </div>
-    <div class="pk-cl" data-k="cl"><video src="/playground/closet/reel.mp4" poster="/playground/closet/reel.jpg" muted loop playsinline preload="none"></video></div>
+    <div class="pk-cl" data-k="cl"><p class="cl-w" style="--i:0"><b>Wear</b><span class="cl-s"><img src="/playground/closet/peek/wear0.jpg" alt=""><img src="/playground/closet/peek/wear1.jpg" alt=""><img src="/playground/closet/peek/wear2.jpg" alt=""><img src="/playground/closet/peek/wear3.jpg" alt=""></span></p><p class="cl-w" style="--i:1"><b>Almost</b><span class="cl-s"><img src="/playground/closet/peek/almost0.jpg" alt=""><img src="/playground/closet/peek/almost1.jpg" alt=""><img src="/playground/closet/peek/almost2.jpg" alt=""><img src="/playground/closet/peek/almost3.jpg" alt=""></span></p><p class="cl-w" style="--i:2"><b>Missing</b><span class="cl-s"><img src="/playground/closet/peek/missing0.jpg" alt=""><img src="/playground/closet/peek/missing1.jpg" alt=""><img src="/playground/closet/peek/missing2.jpg" alt=""><img src="/playground/closet/peek/missing3.jpg" alt=""></span></p><p class="cl-w" style="--i:3"><b>Enough</b><span class="cl-s"><img src="/playground/closet/peek/enough0.jpg" alt=""><img src="/playground/closet/peek/enough1.jpg" alt=""><img src="/playground/closet/peek/enough2.jpg" alt=""><img src="/playground/closet/peek/enough3.jpg" alt=""></span></p><p class="cl-w" style="--i:4"><b>Ask</b><span class="cl-s"><img src="/playground/closet/peek/ask0.jpg" alt=""><img src="/playground/closet/peek/ask1.jpg" alt=""><img src="/playground/closet/peek/ask2.jpg" alt=""><img src="/playground/closet/peek/ask3.jpg" alt=""></span></p></div>
     <div class="pk-gm" data-k="gm">
       <p class="g-k">Planner · Tuesday</p>
       <p class="g-t">Short on everything</p>
@@ -241,6 +250,12 @@
       document.addEventListener('peek', e => { const was = on; on = e.detail === 'cobo'; if (on && !was) { next(); last = performance.now(); draw(); requestAnimationFrame(tick); } });
     });
 
+    // Closet's piece: the five words take turns, each showing its pictures, as on the closet's own landing
+    window.clCycle = card => { const ws = [...card.querySelectorAll('.cl-w')]; let i = 0, t = null;
+      const go = () => { ws.forEach((w, n) => w.classList.toggle('act', n === i)); i = (i + 1) % ws.length; };
+      return on => { clearInterval(t); ws.forEach(w => w.classList.remove('act')); if (!on) return; i = 0; go(); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) t = setInterval(go, 1300); }; };
+    { const run = clCycle(document.querySelector('.peek .pk-cl')); document.addEventListener('peek', e => run(e.detail === 'cl')); }
+
     // Good Measure's piece: the day arrives short, then fixes itself
     (() => {
       const card = document.querySelector('.pk-gm'); if (!card) return;
@@ -268,16 +283,13 @@
       const cobo = document.querySelector('.peek .pk-cobo'), slot = document.querySelector('.row[data-peek="cobo"] .inline');
       if (cobo && slot) { cobo.classList.add('inline-piece'); slot.append(cobo);
         new IntersectionObserver(es => es.forEach(e => document.dispatchEvent(new CustomEvent('peek', { detail: e.isIntersecting ? 'cobo' : null }))), { threshold: 0.3 }).observe(cobo); }
-      { const cl = document.querySelector('.peek .pk-cl'), slot = document.querySelector('.row[data-peek="cl"] .inline');
-        if (cl && slot && !matchMedia('(prefers-reduced-motion: reduce)').matches) { cl.classList.add('inline-piece'); slot.append(cl); const v = cl.querySelector('video');
-          new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.5 }).observe(cl); } }
-      [['un', '.pk-un'], ['gm', '.pk-gm']].forEach(([k, sel]) => {
+      [['un', '.pk-un'], ['cl', '.pk-cl'], ['gm', '.pk-gm']].forEach(([k, sel]) => {
         const row = document.querySelector(`.row[data-peek="${k}"] .inline`), src = document.querySelector('.peek ' + sel);
         if (!row || !src) return;
         const c = src.cloneNode(true); c.classList.add('inline-piece'); row.replaceChildren(c);
         new IntersectionObserver(es => es.forEach(e => {
           if (!e.isIntersecting) return;
-          if (k === 'un') c.classList.add('on');
+          if (k === 'un') c.classList.add('on'); else if (k === 'cl') (c.run = c.run || clCycle(c))(true);
           else { const t = c.querySelector('.g-t'), rows = [...c.querySelectorAll('.g-row')];
             setTimeout(() => { rows.forEach(r => { const b = r.querySelector('b'); b.textContent = b.dataset.k === 'kcal' ? (+b.dataset.b).toLocaleString() : b.dataset.b; const st = r.querySelector('.st'); st.className = 'st ok'; st.textContent = 'On target'; }); t.textContent = 'On target, all three'; t.classList.add('ok'); }, 700); }
         }), { threshold: 0.6 }).observe(c);
