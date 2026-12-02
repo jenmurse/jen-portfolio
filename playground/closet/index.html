@@ -73,14 +73,14 @@
         </nav>
         <h1 class="bt-name" id="p-name">Closet</h1>
         <div class="bt-pic">
-          <video id="tour" src="/playground/closet/tour.mp4" poster="/playground/closet/tour.jpg" muted loop playsinline preload="metadata" aria-label="A tour of the closet: what I can wear, what’s almost there, what’s missing, what’s enough, and asking Claude whether to buy a shoe"></video>
+          <video id="tour" src="/playground/closet/tour.mp4" poster="/playground/closet/tour.jpg" muted loop playsinline preload="metadata" aria-label="A tour of the closet, showing what I can wear, what’s almost there, what’s missing, what’s enough, and asking Claude whether to buy a shoe"></video>
         </div>
         <div class="bt-side">
-          <p class="bt-line">My second try at <a href="/playground/uniform/">Uniform</a>. No app this time: my Pinterest boards and Claude.</p>
+          <p class="bt-line">My second try at <a href="/playground/uniform/">Uniform</a>. This time there’s no app, just my Pinterest boards and Claude.</p>
           <dl class="bt-facts">
             <div><dt>For</dt><dd>Myself</dd></div>
             <div><dt>Role</dt><dd>Design and build</dd></div>
-            <div><dt>Medium</dt><dd>Local web page and a Claude skill</dd></div>
+            <div><dt>Medium</dt><dd>Claude skill and a local web page</dd></div>
           </dl>
         </div>
       </div>
@@ -125,7 +125,7 @@
     <section class="section" aria-labelledby="h-made">
       <h2 class="list-label" id="h-made">How it was made</h2>
       <div class="prose">
-        <p>I designed and built it with Claude Code. Claude looked through 192 pieces and 77 saved looks, named what was in each, and matched one to the other. I corrected it along the way: what’s really mine in a photo, what counts as close, and which color that actually is.</p>
+        <p>I designed and built it with Claude Code. Claude looked through 192 pieces and 77 saved looks, named what was in each, and matched one to the other. Along the way I corrected what’s really mine in a photo, what counts as close, and which color something actually is.</p>
         <p>It’s a personal project that lives on my computer. The photos are from my own Pinterest boards and belong to the brands and people who took them. In the videos, the question cards are added and the conversation with Claude is condensed.</p>
       </div>
     </section>
@@ -251,7 +251,7 @@
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.controls = true; return; }
       const label = v.getAttribute('aria-label');
       let held = false, over = false;
-      const name = () => { const w = v.paused ? 'Play' : 'Pause'; v.setAttribute('aria-label', w + ': ' + label); if (over) dot.dataset.word = w; };
+      const name = () => { const w = v.paused ? 'Play' : 'Pause'; v.setAttribute('aria-label', w + ' the tour. ' + label); if (over) dot.dataset.word = w; };
       const flip = () => { held = !v.paused; held ? v.pause() : v.play().catch(() => {}); };
       v.tabIndex = 0; v.setAttribute('role', 'button');
       ['play', 'pause'].forEach(e => v.addEventListener(e, name)); name();
