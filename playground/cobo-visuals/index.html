@@ -32,7 +32,7 @@
     .bt-nav .crumb { color: var(--lav); }
     .bt-nav .crumb::before { color: rgba(242,242,240,0.5); }
     .bt-name { grid-column: 1 / 10; grid-row: 2; position: relative; z-index: 2; font-size: calc(clamp(3.2rem, 9vw, 8.5rem) * var(--h-scale)); font-weight: var(--h-weight); line-height: 0.92; letter-spacing: -0.045em; }
-    .bt-pic { grid-column: 4 / -1; grid-row: 2 / span 2; margin-top: calc(0.5 * clamp(3.2rem, 9vw, 8.5rem)); }
+    .bt-pic { grid-column: 4 / -1; grid-row: 2 / span 2; margin-top: calc(0.92 * clamp(3.2rem, 9vw, 8.5rem) + var(--space-28)); }   /* below the name, as on every Playground page */
     .bt-pic canvas { width: 100%; aspect-ratio: 16 / 9; display: block; background: #000; }
     .bt-side { grid-column: 1 / 4; grid-row: 2 / span 2; align-self: stretch; margin-top: calc(0.92 * clamp(3.2rem, 9vw, 8.5rem) + var(--space-28)); display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-28); padding-right: var(--space-12); }   /* the description, a hairline, then the facts, sitting on the foot of the piece */
     .bt-side .n { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: var(--mono-tracking); color: var(--lav); }

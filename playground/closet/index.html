@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Closet — Jen Murse</title>
+  <meta name="description" content="My clothes and the outfits I’ve saved for years, read by Claude to work out what to wear, what’s missing and what to stop buying.">
+  <meta property="og:title" content="Closet — Jen Murse">
+  <meta property="og:description" content="My clothes and the outfits I’ve saved for years, read by Claude to work out what to wear, what’s missing and what to stop buying.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://jenmurse.com/playground/closet/tour.jpg">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/playground.css">
+  <style>
+    /* the header carries the facts, and the first section supplies the space below it */
+    .cs-title { margin-bottom: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .moments video { cursor: pointer; }
+    }
+
+    /* the project page as its index row opened up, a white band over the site's stone, as Uniform's is, with the closet's blue for accents.
+       The clips are the same stone, so each takes a hairline edge */
+    :root { --band: #FFFFFF; --ink: #0A0A0A; --accent: #2961f6; --hairline: rgba(17,17,17,0.14); }
+    .band-top { --line-rule: rgba(10,10,10,0.14); }
+    .band-top { position: relative; width: 100vw; left: 50%; transform: translateX(-50%); margin-top: calc(-1 * var(--space-56)); background: var(--band); color: var(--ink); padding: var(--space-56) 0 var(--space-80); }
+    .bt-in { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-40); display: grid; grid-template-columns: var(--grid); column-gap: var(--gutter); align-items: start; }
+    .bt-nav { grid-column: 1 / -1; margin-bottom: var(--space-80); }
+    .bt-nav .crumb { color: var(--accent); }
+    
+    .bt-name { grid-column: 1 / 10; grid-row: 2; position: relative; z-index: 3; font-size: calc(clamp(3.2rem, 9vw, 8.5rem) * var(--h-scale)); font-weight: var(--h-weight); line-height: 0.92; letter-spacing: -0.045em; pointer-events: none; }
+    .bt-pic { grid-column: 4 / -1; grid-row: 2 / span 2; margin-top: calc(0.92 * clamp(3.2rem, 9vw, 8.5rem) + var(--space-28)); }   /* the piece starts below the name, not under it */
+    .bt-side { grid-column: 1 / 4; grid-row: 2 / span 2; align-self: stretch; margin-top: calc(0.92 * clamp(3.2rem, 9vw, 8.5rem) + var(--space-28)); display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-28); padding-right: var(--space-12); }   /* the description, a hairline, then the facts, sitting on the foot of the piece */
+    .bt-line { font-size: var(--fs-list); line-height: var(--s-lh); text-wrap: pretty; }   /* no one-word last line */
+    .bt-facts { display: flex; flex-direction: column; gap: var(--space-20); border-top: 1px solid var(--line-rule); padding-top: var(--space-20); }
+    .bt-facts dt { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: var(--mono-tracking); text-transform: uppercase; color: var(--accent); }
+    .bt-facts dd { font-size: var(--fs-list); margin-top: var(--space-4); }
+    .bt-facts a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+    .band-top + .section { margin-top: var(--space-120); }
+    .bt-pic video { width: 100%; aspect-ratio: 16 / 9; display: block; background: #f4f4f2; }
+    .band-top :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .prose b { font-weight: 700; }
+    .bt-line a, .prose a { text-decoration: underline; text-underline-offset: 0.2em; }
+    .notes-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-28) var(--gutter); }
+    .notes-pair div { border-top: 1px solid var(--border); padding-top: var(--space-8); }
+    .notes-pair dd { margin-top: var(--space-4); font-size: var(--fs-list); line-height: var(--s-lh); }
+    .notes-pair a { text-decoration: underline; text-underline-offset: 0.2em; }
+    @media (max-width: 680px) { .notes-pair { grid-template-columns: 1fr; } }
+    @media (max-width: 680px) {
+      .band-top { padding: var(--space-28) 0 var(--space-56); margin-top: calc(-1 * var(--space-28)); }
+      .bt-in { grid-template-columns: 1fr; padding: 0 var(--space-28); row-gap: var(--space-20); }
+      .bt-nav { margin-bottom: var(--space-40); }
+      .bt-name, .bt-pic, .bt-side { grid-column: 1 / -1; grid-row: auto; margin-top: 0; }
+      .bt-side { order: 4; }
+    }
+  </style>
+</head>
+<body>
+  <div id="cursor" aria-hidden="true"></div>
+
+  <div class="page">
+
+    <section class="band-top" aria-labelledby="p-name">
+      <div class="bt-in">
+        <nav class="bt-nav" aria-label="Breadcrumb">
+          <a href="/" class="wordmark" aria-label="Jen Murse — home">Jen Murse</a>
+          <a href="/playground/" class="crumb">Playground</a>
+        </nav>
+        <h1 class="bt-name" id="p-name">Closet</h1>
+        <div class="bt-pic">
+          <video id="tour" src="/playground/closet/tour.mp4" poster="/playground/closet/tour.jpg" muted loop playsinline preload="metadata" aria-label="A tour of the closet: what I can wear, what’s almost there, what’s missing, what’s enough, and asking Claude whether to buy a shoe"></video>
+        </div>
+        <div class="bt-side">
+          <p class="bt-line">My second try at <a href="/playground/uniform/">Uniform</a>. No app this time: my Pinterest boards and Claude.</p>
+          <dl class="bt-facts">
+            <div><dt>For</dt><dd>Myself</dd></div>
+            <div><dt>Role</dt><dd>Design and build</dd></div>
+            <div><dt>Medium</dt><dd>Local web page and a Claude skill</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="h-why">
+      <h2 class="list-label" id="h-why">Why</h2>
+      <div class="prose">
+        <p><a href="/playground/uniform/">Uniform</a> ran on small free models on my phone, because I didn’t want to pay for AI on every check, and they couldn’t really judge clothes. This time I used Claude on the plan I already pay for, with no app at all.</p>
+        <p>My clothes and the outfits I love sat side by side on Pinterest, and I’d never put the two together. I wanted to know what I could already make from what I have, what I was really missing, and what I needed to stop buying. Apparently, black pants.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="h-how">
+      <h2 class="list-label" id="h-how">How it works</h2>
+      <ol class="moments wide" aria-label="How it works, in order">
+        <li class="moment"><figure><video data-src="/playground/closet/wear.mp4" poster="/playground/closet/wear.jpg" muted loop playsinline preload="none" tabindex="0" aria-label="A saved look on the left and the owned pieces that make it on the right, then every look at once"></video><figcaption class="caption"><span class="n">01</span><div><h3>Wear</h3> <p>Looks I saved, rebuilt from pieces I own.</p></div></figcaption></figure></li>
+        <li class="moment"><figure><video data-src="/playground/closet/almost.mp4" poster="/playground/closet/almost.jpg" muted loop playsinline preload="none" tabindex="0" aria-label="Saved looks with the missing piece drawn as an empty outline"></video><figcaption class="caption"><span class="n">02</span><div><h3>Almost</h3> <p>Looks I can’t quite make yet. What’s missing is left as an empty outline.</p></div></figcaption></figure></li>
+        <li class="moment"><figure><video data-src="/playground/closet/missing.mp4" poster="/playground/closet/missing.jpg" muted loop playsinline preload="none" tabindex="0" aria-label="Striped pants, with the saved looks that use them and what I own to wear with them"></video><figcaption class="caption"><span class="n">03</span><div><h3>Missing</h3> <p>What I don’t own that my looks keep asking for. Fifteen of them want striped pants.</p></div></figcaption></figure></li>
+        <li class="moment"><figure><video data-src="/playground/closet/enough.mp4" poster="/playground/closet/enough.jpg" muted loop playsinline preload="none" tabindex="0" aria-label="Eight pairs of black pants in a row, then black tops, then ribbed tanks"></video><figcaption class="caption"><span class="n">04</span><div><h3>Enough</h3> <p>What to stop buying. Eight black pants, five of them barrels.</p></div></figcaption></figure></li>
+        <li class="moment"><figure><video data-src="/playground/closet/ask.mp4" poster="/playground/closet/ask.jpg" muted loop playsinline preload="none" tabindex="0" aria-label="A photo of a shoe is sent to Claude, which compares it with 24 pairs owned and 77 saved looks, and answers buy"></video><figcaption class="caption"><span class="n">05</span><div><h3>Ask</h3> <p>I send Claude a photo of something I want. It checks my clothes and my looks, then says buy, maybe or skip, and why.</p></div></figcaption></figure></li>
+      </ol>
+    </section>
+
+    <section class="section" aria-labelledby="h-decisions">
+      <h2 class="list-label" id="h-decisions">Decisions</h2>
+      <div class="prose">
+        <p>It has to be willing to say no. The goal is fewer, better buys, so a near twin of something I own is a skip, even if I love it.</p>
+        <p>My eye wins. A photo can’t show fit, how a fabric feels, or whether I’d really wear something. When the answer turns on that, it says so.</p>
+        <p>The page is for looking and Claude is for asking. One shows me my clothes, the other talks them through, so the page didn’t need a chat box, a login or an app.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="h-learn">
+      <h2 class="list-label" id="h-learn">Testing and learned</h2>
+      <dl class="notes-pair">
+        <div><dt class="list-label">Testing</dt><dd>Whether a closet tool works with no app, no account and no cost per check, using a Claude plan I already pay for.</dd></div>
+        <div><dt class="list-label">Learned</dt><dd>That my closet was already cataloged. I’d been pinning it for years. What it needed was a judge good enough to trust.</dd></div>
+      </dl>
+    </section>
+
+    <section class="section" aria-labelledby="h-made">
+      <h2 class="list-label" id="h-made">How it was made</h2>
+      <div class="prose">
+        <p>I designed and built it with Claude Code. Claude looked through 192 pieces and 77 saved looks, named what was in each, and matched one to the other. I corrected it along the way: what’s really mine in a photo, what counts as close, and which color that actually is.</p>
+        <p>It’s a personal project that lives on my computer. The photos are from my own Pinterest boards and belong to the brands and people who took them. In the videos, the question cards are added and the conversation with Claude is condensed.</p>
+      </div>
+    </section>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Enlarged view">
+      <div class="veil" id="lightbox-veil"></div>
+      <figure class="piece" id="lightbox-piece">
+        <div class="stage" id="lightbox-stage"></div>
+        <figcaption class="caption"><span class="t" id="lightbox-caption"></span></figcaption>
+      </figure>
+      <button type="button" class="close" id="lightbox-close" aria-label="Close"></button>
+    </dialog>
+
+    <footer>
+      <span>© 2026 Jen Murse</span>
+    </footer>
+
+  </div>
+
+  <script src="/main.js"></script>
+  <script>
+    // Each clip loads only when it is its turn to play.
+    // With reduced motion nothing plays by itself: click a clip, or focus it and press Enter or Space.
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clips = document.querySelectorAll('.moments video');
+    const load = v => { if (!v.src) v.src = v.dataset.src; };
+    const toggle = v => { load(v); v.paused ? v.play().catch(() => {}) : v.pause(); };
+    // One clip at a time: whichever sits nearest the middle of the window plays, from its start; the rest rest on their still.
+    if (!still) {
+      let now = null, due = 0;
+      const pick = () => {
+        due = 0;
+        const mid = innerHeight / 2; let best = null, near = innerHeight * 0.42;
+        clips.forEach(v => { const r = v.getBoundingClientRect(), d = Math.abs((r.top + r.bottom) / 2 - mid); if (d < near) { near = d; best = v; } });
+        if (best === now) return;
+        if (now) { now.pause(); now.load(); }   // back to its still
+        now = best;
+        if (now) { load(now); now.play().catch(() => {}); }
+      };
+      const ask = () => { if (!due) due = requestAnimationFrame(pick); };
+      addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); ask();
+    }
+    // Every piece opens the lightbox, so stills and clips both grow the cursor dot.
+    document.querySelectorAll('.moments img, .moments video').forEach(m => {
+      m.addEventListener('mouseenter', () => { const d = document.getElementById('cursor'); d.className = 'on-view'; d.dataset.word = 'View'; });
+      m.addEventListener('mouseleave', () => document.getElementById('cursor').className = '');
+    });
+
+    // The lightbox: click a piece, or focus it and press Enter or Space, and it grows out of its place on the page to
+    // fill the window; closing sends it back. A clip carries on from where it was. Reduced motion swaps the move for a fade.
+    (() => {
+      const box = document.getElementById('lightbox'), stage = document.getElementById('lightbox-stage');
+      const veil = document.getElementById('lightbox-veil'), cap = document.getElementById('lightbox-caption');
+      const piece = document.getElementById('lightbox-piece'), btn = document.getElementById('lightbox-close');
+      const ease = 'cubic-bezier(0.2, 0, 0, 1)';
+      let from = null, big = null, busy = false;
+
+      // the transform that puts the large piece exactly over the small one
+      const fromThumb = () => {
+        const a = from.getBoundingClientRect(), b = big.getBoundingClientRect();
+        return `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})`;
+      };
+      const fade = (el, on, ms, delay = 0) => el.animate([{ opacity: on ? 0 : 1 }, { opacity: on ? 1 : 0 }], { duration: ms, delay, easing: ease, fill: 'both' });
+
+      const open = m => {
+        if (busy || box.open) return;
+        from = m;
+        if (m.tagName === 'IMG') big = Object.assign(new Image(), { src: m.src, alt: m.alt });
+        else {
+          big = document.createElement('video');
+          Object.assign(big, { src: m.currentSrc || m.dataset.src, poster: m.poster, muted: true, loop: true, playsInline: true });
+          big.setAttribute('aria-label', m.dataset.label);
+          if (still) big.controls = true;
+          else big.addEventListener('loadedmetadata', () => { big.currentTime = m.currentTime || 0; big.play().catch(() => {}); }, { once: true });
+        }
+        stage.replaceChildren(big);
+        cap.textContent = m.closest('li').querySelector('h3').lastChild.textContent;
+        box.showModal();
+        // The dialog sits in the top layer, above the page's cursor dot; carry the dot inside while it is open.
+        const dot = document.getElementById('cursor');
+        dot.className = '';
+        box.appendChild(dot);
+        fade(veil, true, 360);
+        fade(btn, true, 360);
+        fade(cap.parentElement, true, 360, still ? 0 : 160);   // the caption follows a beat behind
+        if (still) fade(big, true, 240);
+        else big.animate([{ transform: fromThumb() }, { transform: 'none' }], { duration: 480, easing: ease });
+      };
+
+      const close = async () => {
+        if (busy || !box.open) return;
+        busy = true;
+        const ms = 380;
+        fade(veil, false, ms); fade(btn, false, ms * 0.6); fade(cap.parentElement, false, ms * 0.5);
+        await (still ? fade(big, false, 200) : big.animate([{ transform: 'none' }, { transform: fromThumb() }], { duration: ms, easing: ease, fill: 'forwards' })).finished;
+        box.close();
+        busy = false;
+      };
+
+      box.addEventListener('cancel', e => { e.preventDefault(); close(); });   // Escape
+      box.addEventListener('close', () => { const dot = document.getElementById('cursor'); dot.className = ''; document.body.prepend(dot); stage.replaceChildren(); [veil, btn, cap.parentElement].forEach(el => el.getAnimations().forEach(a => a.cancel())); if (from) from.focus({ preventScroll: true }); });
+      veil.addEventListener('click', close);
+      veil.addEventListener('mouseenter', () => { const d = document.getElementById('cursor'); d.className = 'on-view'; d.dataset.word = 'Close'; });
+      veil.addEventListener('mouseleave', () => document.getElementById('cursor').className = '');
+      btn.addEventListener('click', close);
+      document.querySelectorAll('.moments img, .moments video').forEach(m => {
+        m.dataset.label = m.alt || m.getAttribute('aria-label');
+        m.classList.add('zoomable');
+        m.tabIndex = 0;
+        m.setAttribute('role', 'button');
+        m.setAttribute('aria-haspopup', 'dialog');
+        m.setAttribute('aria-label', 'Enlarge: ' + m.dataset.label);
+        m.addEventListener('click', () => open(m));
+        m.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(m); } });
+      });
+    })();
+  </script>
+  <script>
+    // The tour plays while it's on screen. The video is its own button: click it, or focus it and press Enter or Space,
+    // and it holds until asked again; the dot says which. With reduced motion it waits, with the browser's own controls.
+    (() => {
+      const v = document.getElementById('tour'), dot = document.getElementById('cursor');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.controls = true; return; }
+      const label = v.getAttribute('aria-label');
+      let held = false, over = false;
+      const name = () => { const w = v.paused ? 'Play' : 'Pause'; v.setAttribute('aria-label', w + ': ' + label); if (over) dot.dataset.word = w; };
+      const flip = () => { held = !v.paused; held ? v.pause() : v.play().catch(() => {}); };
+      v.tabIndex = 0; v.setAttribute('role', 'button');
+      ['play', 'pause'].forEach(e => v.addEventListener(e, name)); name();
+      v.addEventListener('click', flip);
+      v.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+      v.addEventListener('mouseenter', () => { over = true; dot.className = 'on-view'; name(); });
+      v.addEventListener('mouseleave', () => { over = false; dot.className = ''; });
+      new IntersectionObserver(es => es.forEach(e => { if (e.intersectionRatio < 0.6) v.pause(); else if (!held) v.play().catch(() => {}); }), { threshold: 0.6 }).observe(v);
+    })();
+  </script>
+</body>
+</html>

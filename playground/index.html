@@ -60,6 +60,8 @@
     .pk-un.on img { animation: drop .5s cubic-bezier(.2,0,0,1) forwards; }
     .pk-un.on img:nth-child(2) { animation-delay: .08s; } .pk-un.on img:nth-child(3) { animation-delay: .16s; } .pk-un.on img:nth-child(4) { animation-delay: .24s; } .pk-un.on img:nth-child(5) { animation-delay: .32s; }
     @keyframes drop { from { opacity: 0; transform: translate(-50%, -110%) rotate(calc(var(--t) * -1)); } to { opacity: 1; transform: translate(-50%, -50%) rotate(var(--t)); } }
+    .pk-cl { width: min(15vw, 210px); box-shadow: 0 24px 50px rgba(0,0,0,0.22); }   /* the Reel, small */
+    .pk-cl video { width: 100%; aspect-ratio: 9 / 16; display: block; background: #121211; }
     .pk-gm { width: min(24vw, 330px); background: #fff; padding: 18px 20px; box-shadow: 0 24px 50px rgba(0,0,0,0.16); color: #0A0A0A; }
     .g-k { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: var(--mono-tracking); text-transform: uppercase; color: #2F8B33; }
     .g-t { font-size: calc(var(--fs-list) * 1.2); margin: 2px 0 10px; transition: color .3s; }
@@ -84,7 +86,7 @@
     .row .inline { display: none; }
     .row .inline video, .row .inline img { width: 100%; display: block; }
     @media (hover: none), (max-width: 680px) {
-      .inline-piece.pk-un { width: 100%; } .inline-piece.pk-gm { width: 100%; box-shadow: none; } .inline-piece.pk-cobo { box-shadow: none; }
+      .inline-piece.pk-un { width: 100%; } .inline-piece.pk-gm { width: 100%; box-shadow: none; } .inline-piece.pk-cobo { box-shadow: none; } .inline-piece.pk-cl { width: 60%; margin: 0 auto; box-shadow: none; }
       .also { grid-template-columns: 1fr; row-gap: var(--space-20); } .also > h2, .log { grid-column: 1 / -1; }
       .also { margin-top: var(--space-80); }
       .log li { grid-template-columns: 1fr auto; row-gap: 4px; } .log .nm { grid-column: 1; grid-row: 1; } .log .when { grid-column: 2; grid-row: 1; color: var(--sub); }
@@ -133,8 +135,12 @@
         <div class="side"><span class="n">02</span><span class="kind">iOS app</span><span class="kind">2026</span></div><h2>Uniform</h2>
         <div class="inline" aria-hidden="true"></div>
       </a></li>
+      <li class="row" data-peek="cl"><a href="/playground/closet/">
+        <div class="side"><span class="n">03</span><span class="kind">Claude and Pinterest</span><span class="kind">2026</span></div><h2>Closet</h2>
+        <div class="inline" aria-hidden="true"></div>
+      </a></li>
       <li class="row" data-peek="gm"><a href="/playground/good-measure/">
-        <div class="side"><span class="n">03</span><span class="kind">Web app</span><span class="kind">2026</span></div><h2>Good Measure</h2>
+        <div class="side"><span class="n">04</span><span class="kind">Web app</span><span class="kind">2026</span></div><h2>Good Measure</h2>
         <div class="inline" aria-hidden="true"></div>
       </a></li>
     </ol>
@@ -163,6 +169,7 @@
       <img src="/playground/uniform/closet/tops__ccb91492541a70d8291c6ce2595c469e.webp" alt="" style="left:58%; top:84%; width:26%; --t:10deg">
       <img src="/playground/uniform/closet/bottoms__5a1ac27f2dc56a70efdf9a3cf5260c10.webp" alt="" style="left:46%; top:50%; width:22%; --t:-3deg">
     </div>
+    <div class="pk-cl" data-k="cl"><video src="/playground/closet/reel.mp4" poster="/playground/closet/reel.jpg" muted loop playsinline preload="none"></video></div>
     <div class="pk-gm" data-k="gm">
       <p class="g-k">Planner · Tuesday</p>
       <p class="g-t">Short on everything</p>
@@ -232,7 +239,7 @@
       const tick = now => { if (!on || still) return; const dt = (now - last) / 1000; last = now; T += dt; held += dt; if (held > HOLD) next(); draw(); requestAnimationFrame(tick); };
       next(); draw();
       document.addEventListener('peek', e => { const was = on; on = e.detail === 'cobo'; if (on && !was) { next(); last = performance.now(); draw(); requestAnimationFrame(tick); } });
-    })();
+    });
 
     // Good Measure's piece: the day arrives short, then fixes itself
     (() => {
@@ -261,6 +268,9 @@
       const cobo = document.querySelector('.peek .pk-cobo'), slot = document.querySelector('.row[data-peek="cobo"] .inline');
       if (cobo && slot) { cobo.classList.add('inline-piece'); slot.append(cobo);
         new IntersectionObserver(es => es.forEach(e => document.dispatchEvent(new CustomEvent('peek', { detail: e.isIntersecting ? 'cobo' : null }))), { threshold: 0.3 }).observe(cobo); }
+      { const cl = document.querySelector('.peek .pk-cl'), slot = document.querySelector('.row[data-peek="cl"] .inline');
+        if (cl && slot && !matchMedia('(prefers-reduced-motion: reduce)').matches) { cl.classList.add('inline-piece'); slot.append(cl); const v = cl.querySelector('video');
+          new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.5 }).observe(cl); } }
       [['un', '.pk-un'], ['gm', '.pk-gm']].forEach(([k, sel]) => {
         const row = document.querySelector(`.row[data-peek="${k}"] .inline`), src = document.querySelector('.peek ' + sel);
         if (!row || !src) return;
