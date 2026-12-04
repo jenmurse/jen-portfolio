@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Closet — Jen Murse</title>
+  <title>Claude Closet — Jen Murse</title>
   <meta name="description" content="My clothes and the outfits I’ve saved for years, read by Claude to work out what to wear, what’s missing and what to stop buying.">
-  <meta property="og:title" content="Closet — Jen Murse">
+  <meta property="og:title" content="Claude Closet — Jen Murse">
   <meta property="og:description" content="My clothes and the outfits I’ve saved for years, read by Claude to work out what to wear, what’s missing and what to stop buying.">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://jenmurse.com/playground/closet/tour.jpg">
@@ -58,6 +58,20 @@
       .bt-name, .bt-pic, .bt-side { grid-column: 1 / -1; grid-row: auto; margin-top: 0; }
       .bt-side { order: 4; }
     }
+    .btn { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: var(--mono-tracking); text-transform: uppercase; background: transparent; color: inherit; border: 1px solid rgba(10,10,10,0.3); padding: var(--space-8) var(--space-12); cursor: inherit; text-decoration: none; display: inline-block; }
+    .btn:hover, .btn:focus-visible { border-color: currentColor; }
+    .btn.go { background: var(--ink); color: var(--band); border-color: var(--ink); }
+    .btn.go:hover, .btn.go:focus-visible { background: var(--accent); border-color: var(--accent); }
+    .jump { display: inline-flex; align-items: center; gap: var(--space-12); margin-top: var(--space-4); text-decoration: none !important; }
+    .jump .arr { font-size: var(--fs-mono); color: #fff; }
+    .make-steps { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: var(--space-8); max-width: var(--measure); font-size: var(--fs-prose); }
+    .make-steps a { text-decoration: underline; text-underline-offset: 0.2em; }
+    .make-copy { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); max-width: var(--measure); border: 1px solid var(--border); padding: var(--space-4) var(--space-4) var(--space-4) var(--space-20); }
+    .copy-icon { flex: none; width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; color: inherit; cursor: inherit; }
+    .copy-icon:hover, .copy-icon:focus-visible { color: var(--accent); }
+    .copy-icon.done::after { content: "Copied"; position: absolute; transform: translateY(-30px); font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: var(--mono-tracking); text-transform: uppercase; color: var(--accent); }
+    .copy-icon { position: relative; }
+    .make-copy code { font-family: var(--font-mono); font-size: var(--fs-list); overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
@@ -71,16 +85,17 @@
           <a href="/" class="wordmark" aria-label="Jen Murse — home">Jen Murse</a>
           <a href="/playground/" class="crumb">Playground</a>
         </nav>
-        <h1 class="bt-name" id="p-name">Closet</h1>
+        <h1 class="bt-name" id="p-name">Claude Closet</h1>
         <div class="bt-pic">
           <video id="tour" src="/playground/closet/tour.mp4" poster="/playground/closet/tour.jpg" muted loop playsinline preload="metadata" aria-label="A tour of the closet, showing what I can wear, what’s almost there, what’s missing, what’s enough, and asking Claude whether to buy a shoe"></video>
         </div>
         <div class="bt-side">
-          <p class="bt-line">My second try at <a href="/playground/uniform/">Uniform</a>. This time there’s no app, just my Pinterest boards and Claude.</p>
+          <p class="bt-line">My second try at <a href="/playground/uniform/">Uniform</a>. No app this time, just my images and Claude.</p>
           <dl class="bt-facts">
             <div><dt>For</dt><dd>Myself</dd></div>
             <div><dt>Role</dt><dd>Design and build</dd></div>
             <div><dt>Medium</dt><dd>Claude skill and a local web page</dd></div>
+            <div><dt>Try it</dt><dd><a class="btn go jump" href="#make">Make your own <span class="arr" aria-hidden="true">↗</span></a></dd></div>
           </dl>
         </div>
       </div>
@@ -118,7 +133,7 @@
       <h2 class="list-label" id="h-learn">Testing and learned</h2>
       <dl class="notes-pair">
         <div><dt class="list-label">Testing</dt><dd>Whether a closet tool works with no app, no account and no cost per check, using a Claude plan I already pay for.</dd></div>
-        <div><dt class="list-label">Learned</dt><dd>That what I needed most was automation. My closet was already on Pinterest, so when I pin something new, Claude files it. I never add a piece by hand.</dd></div>
+        <div><dt class="list-label">Learned</dt><dd>That what I needed most was automation. Claude keeps my closet up to date, so I never add a piece by hand.</dd></div>
       </dl>
     </section>
 
@@ -127,6 +142,21 @@
       <div class="prose">
         <p>I designed and built it with Claude Code. Claude looked through 192 pieces and 77 saved looks, named what was in each, and matched one to the other. Along the way I corrected what’s really mine in a photo, what counts as close, and which color something actually is.</p>
         <p>It’s a personal project that lives on my computer. The photos are from my own Pinterest boards and belong to the brands and people who took them. In the videos, the question cards are added and the conversation with Claude is condensed.</p>
+      </div>
+    </section>
+
+    <section class="section" id="make" aria-labelledby="h-make">
+      <h2 class="list-label" id="h-make">Make your own</h2>
+      <div class="prose">
+        <p>I made a kit so anyone can set this up with their own clothes. It has the page, the tool that builds it, and the rules Claude follows. You need a Mac, a paid Claude plan and the Claude desktop app.</p>
+        <ol class="make-steps">
+          <li><a href="/playground/closet/closet-kit.zip" download>Download the kit</a> and unzip it.</li>
+          <li>Put photos of your clothes in <b>owned</b> and outfits you love in <b>looks</b>.</li>
+          <li>In the Claude desktop app, choose Code, pick the folder, and paste this:</li>
+        </ol>
+        <div class="make-copy"><code id="make-line">Read CLAUDE.md and set up my closet from these photos.</code><button type="button" class="copy-icon" id="make-btn" aria-label="Copy"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8"/><path d="M10.5 3.5v-1h-8v8h1"/></svg></button></div>
+        <p>It names your pieces for you to check, matches them to your looks, and builds the page. Open <b>index.html</b> to see it, then ask Claude what you can wear, what you’re missing, or whether to buy something.</p>
+        <p>To ask on the go, have Claude make your phone files, then add them to a project in the Claude app on your phone. Send it a photo from the store and it answers the same way.</p>
       </div>
     </section>
 
@@ -260,6 +290,17 @@
       v.addEventListener('mouseenter', () => { over = true; dot.className = 'on-view'; name(); });
       v.addEventListener('mouseleave', () => { over = false; dot.className = ''; });
       new IntersectionObserver(es => es.forEach(e => { if (e.intersectionRatio < 0.6) v.pause(); else if (!held) v.play().catch(() => {}); }), { threshold: 0.6 }).observe(v);
+    })();
+  </script>
+  <script>
+    // Copy the start line; if the clipboard is refused, select it instead
+    (() => {
+      const b = document.getElementById('make-btn'), line = document.getElementById('make-line');
+      b.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(line.textContent); b.classList.add('done'); b.setAttribute('aria-label', 'Copied'); }
+        catch { const r = document.createRange(); r.selectNodeContents(line); getSelection().removeAllRanges(); getSelection().addRange(r); }
+        setTimeout(() => { b.classList.remove('done'); b.setAttribute('aria-label', 'Copy'); }, 1600);
+      });
     })();
   </script>
 </body>
