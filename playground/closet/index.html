@@ -71,6 +71,7 @@
     .copy-icon:hover, .copy-icon:focus-visible { color: var(--accent); }
     .copy-icon.done::after { content: "Copied"; position: absolute; transform: translateY(-30px); font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: var(--mono-tracking); text-transform: uppercase; color: var(--accent); }
     .copy-icon { position: relative; }
+    .make-sub { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: var(--mono-tracking); text-transform: uppercase; font-weight: 400; margin: var(--space-16) 0 0; }
     .make-copy code { font-family: var(--font-mono); font-size: var(--fs-list); overflow-wrap: anywhere; }
   </style>
 </head>
@@ -150,13 +151,26 @@
       <div class="prose">
         <p>I made a kit so anyone can set this up with their own clothes. It has the page, the tool that builds it, and the rules Claude follows. You need a Mac, a paid Claude plan and the Claude desktop app.</p>
         <ol class="make-steps">
-          <li><a href="/playground/closet/closet-kit.zip" download>Download the kit</a> and unzip it.</li>
-          <li>Put photos of your clothes in <b>owned</b> and outfits you love in <b>looks</b>.</li>
-          <li>In the Claude desktop app, choose Code, pick the folder, and paste this:</li>
+          <li><a href="/playground/closet/closet-kit.zip" download>Download the kit</a> and unzip it. You get a folder called <b>closet</b> with <b>owned</b> and <b>looks</b> already inside. Keep it somewhere you’ll find it.</li>
+          <li>Put photos of your clothes in <b>owned</b>, in its tops, bottoms, dresses, outerwear and shoes folders. Product photos, screenshots or your own photos all work. Put outfits you love in <b>looks</b>.</li>
+          <li>In the Claude desktop app, choose Code, pick the <b>closet</b> folder, and paste this:</li>
         </ol>
-        <div class="make-copy"><code id="make-line">Read CLAUDE.md and set up my closet from these photos.</code><button type="button" class="copy-icon" id="make-btn" aria-label="Copy"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8"/><path d="M10.5 3.5v-1h-8v8h1"/></svg></button></div>
-        <p>It names your pieces for you to check, matches them to your looks, and builds the page. Open <b>index.html</b> to see it, then ask Claude what you can wear, what you’re missing, or whether to buy something.</p>
-        <p>To ask on the go, have Claude make your phone files, then add them to a project in the Claude app on your phone. Send it a photo from the store and it answers the same way.</p>
+        <div class="make-copy"><code>Read CLAUDE.md and set up my closet from these photos.</code><button type="button" class="copy-icon" aria-label="Copy"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8"/><path d="M10.5 3.5v-1h-8v8h1"/></svg></button></div>
+        <p>It names your pieces and waits for you to fix any it got wrong. Then it matches them to your looks and builds the page. Open <b>index.html</b> to see it, then ask Claude what you can wear, what you’re missing, or whether to buy something.</p>
+        <h3 class="make-sub">On your phone</h3>
+        <ol class="make-steps">
+          <li>In the same Claude Code session, paste this. It saves two files in the <b>phone</b> folder.</li>
+        </ol>
+        <div class="make-copy"><code>Make my phone files.</code><button type="button" class="copy-icon" aria-label="Copy"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8"/><path d="M10.5 3.5v-1h-8v8h1"/></svg></button></div>
+        <ol class="make-steps" start="2">
+          <li>In the Claude app, make a project called Closet and add both files.</li>
+          <li>Paste this as the project’s instructions:</li>
+        </ol>
+        <div class="make-copy"><code>Read Closet.md and answer the way it says. Closet photos.pdf shows my pieces and looks.</code><button type="button" class="copy-icon" aria-label="Copy"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8"/><path d="M10.5 3.5v-1h-8v8h1"/></svg></button></div>
+        <ol class="make-steps" start="4">
+          <li>In a store, open the project, send a photo and ask “Should I buy this?”</li>
+        </ol>
+        <p>Your phone can’t change your closet. After you add or buy something, ask Claude on your computer to make the phone files again, then swap them in the project.</p>
       </div>
     </section>
 
@@ -295,11 +309,13 @@
   <script>
     // Copy the start line; if the clipboard is refused, select it instead
     (() => {
-      const b = document.getElementById('make-btn'), line = document.getElementById('make-line');
-      b.addEventListener('click', async () => {
-        try { await navigator.clipboard.writeText(line.textContent); b.classList.add('done'); b.setAttribute('aria-label', 'Copied'); }
-        catch { const r = document.createRange(); r.selectNodeContents(line); getSelection().removeAllRanges(); getSelection().addRange(r); }
-        setTimeout(() => { b.classList.remove('done'); b.setAttribute('aria-label', 'Copy'); }, 1600);
+      document.querySelectorAll('.make-copy').forEach(box => {
+        const b = box.querySelector('.copy-icon'), line = box.querySelector('code');
+        b.addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(line.textContent); b.classList.add('done'); b.setAttribute('aria-label', 'Copied'); }
+          catch { const r = document.createRange(); r.selectNodeContents(line); getSelection().removeAllRanges(); getSelection().addRange(r); }
+          setTimeout(() => { b.classList.remove('done'); b.setAttribute('aria-label', 'Copy'); }, 1600);
+        });
       });
     })();
   </script>
