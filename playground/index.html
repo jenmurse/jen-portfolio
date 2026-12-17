@@ -17,8 +17,7 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/playground.css">
   <style>
-    /* A type-led index. Every project is its name in big type, one row each; the smaller experiments follow in
-       smaller type. Point at a name and its live piece comes out and follows the cursor. No boxes on the page itself */
+    /* A type-led index. Every project is its name in big type, one row each. Point at a name and its live piece comes out and follows the cursor. No boxes on the page itself */
     .top-nav { margin-bottom: 0; }
     /* the header steps back: the crumb names the page, the sentence is the headline on the names' left edge, an arrow points into the list */
     .play-top { display: grid; grid-template-columns: var(--grid); column-gap: var(--gutter); margin-top: var(--space-56); }
@@ -81,31 +80,17 @@
     .st { font-style: normal; font-family: var(--font-mono); font-size: 0.55rem; letter-spacing: var(--mono-tracking); text-transform: uppercase; padding: 2px 7px; border-radius: 99px; transition: background .3s, color .3s; }
     .st.short { color: #C97A1A; background: #F8E5C8; } .st.ok { color: #2F8B33; background: #D8E8D5; }
     .row a:hover::before, .row a:focus-visible::before { width: 100%; }
-    /* also tried: a plain list, the year, the name, what it is */
-    .also { display: grid; grid-template-columns: var(--grid); column-gap: var(--gutter); margin-top: var(--space-120); }
-    .also > h2 { grid-column: 1 / 3; }
-    .log { grid-column: 3 / -1; list-style: none; }   /* starts where the big names do */
-    .log li { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); column-gap: var(--gutter); padding: var(--space-12) 0; border-top: 1px solid var(--border); align-items: baseline; }
-    .log li:last-child { border-bottom: 1px solid var(--border); }
-    .log .when { grid-column: 1 / 2; font-family: var(--font-mono); font-size: var(--fs-mono); letter-spacing: var(--mono-tracking); }
-    .log .nm { grid-column: 2 / 5; font-size: var(--fs-list); }
-    .log .what { grid-column: 5 / -1; font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: var(--mono-tracking); text-transform: uppercase; color: var(--sub); }
 
 
     .row .inline { display: none; }
     .row .inline video, .row .inline img { width: 100%; display: block; }
     @media (hover: none), (max-width: 680px) {
       .inline-piece.pk-un { width: 100%; } .inline-piece.pk-gm { width: 100%; box-shadow: none; } .inline-piece.pk-cobo { box-shadow: none; } .inline-piece.pk-cl { width: 100%; box-shadow: none; }
-      .also { grid-template-columns: 1fr; row-gap: var(--space-20); } .also > h2, .log { grid-column: 1 / -1; }
-      .also { margin-top: var(--space-80); }
-      .log li { grid-template-columns: 1fr auto; row-gap: 4px; } .log .nm { grid-column: 1; grid-row: 1; } .log .when { grid-column: 2; grid-row: 1; color: var(--sub); }
-      .log .nm { font-size: var(--fs-secondary); }
-      .log .what { grid-column: 1 / -1; font-family: inherit; font-size: var(--fs-list); letter-spacing: 0; text-transform: none; line-height: 1.45; }
       .peek { display: none; }
       .play-top { grid-template-columns: 1fr; }
       .play-arrow, .play-intro { grid-column: 1 / -1; grid-row: auto; } .play-intro { margin-top: var(--space-8); max-width: none; }
       .row a { grid-template-columns: 1fr auto; row-gap: var(--space-8); }
-      .row .side { grid-column: 1 / -1; flex-direction: row; gap: var(--space-12); padding: 0; } .row .side .n { margin-right: auto; }
+      .row .side { grid-column: 1 / -1; padding: 0; }   /* number and labels stacked above the name, as on desktop (Jen, 2026-12-17) */
       .row h2 { grid-column: 1 / -1; grid-row: 2; }
       .row h2 { position: relative; z-index: 1; }
       .row .inline { display: block; grid-column: 1 / -1; width: 100%; margin-top: var(--space-20); }
@@ -154,14 +139,6 @@
       </a></li>
     </ol>
 
-    <section class="also" aria-labelledby="h-also">
-      <h2 class="list-label" id="h-also">Smaller builds</h2>
-      <ol class="log">
-        <li><span class="when">2026</span><span class="nm">Dieline Tool</span><span class="what">Browser tool · a cut-ready dieline and a 3D fold out</span></li>
-        <li><span class="when">2026</span><span class="nm">Booth Planner</span><span class="what">iOS app, one-shot · craft show modular booth plans</span></li>
-        <li><span class="when">2026</span><span class="nm">HQ App</span><span class="what">Local web app · one screen for running my studio</span></li>
-      </ol>
-    </section>
 
     <footer>
       <span>© 2026 Jen Murse</span>

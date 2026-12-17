@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Links — Jen Murse</title>
-  <meta name="description" content="Jen Murse: the closet kit, my work, my stash and my Substack.">
+  <meta name="description" content="Jen Murse: Studiolo, the closet kit, my portfolio, my stash, and my Substack.">
   <meta property="og:title" content="Jen Murse">
-  <meta property="og:description" content="The closet kit, my work, my stash and my Substack.">
+  <meta property="og:description" content="Studiolo, the closet kit, my portfolio, my stash, and my Substack.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://jenmurse.com/OG_image_jen_murse.png">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -16,27 +16,27 @@
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <style>
-    /* the homepage's grid at every size: the wordmark in the first three columns, the line and the links in the other nine.
-       Every size and space comes from the tokens in styles.css */
+    /* The Playground's index (playground/index.html): each link is its name in big type, with its number, what it is
+       and where it goes in mono beside it. Every size and space comes from the tokens in styles.css */
     .page { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
-    .links-grid { display: grid; grid-template-columns: var(--grid); gap: 0 var(--gutter); align-items: start; }
-    .links { grid-column: 4 / -1; }
+    .index { list-style: none; margin: 0; padding: 0; }
+    .row a { display: grid; grid-template-columns: var(--grid); column-gap: var(--gutter); align-items: baseline; color: inherit; text-decoration: none; padding: var(--space-28) 0; border-top: 1px solid var(--border); }
+    .row:last-child a { border-bottom: 1px solid var(--border); }
+    .row .side { grid-column: 1 / 4; grid-row: 1; display: flex; flex-direction: column; align-self: start; padding-top: var(--space-12); }
+    .row .nm { grid-column: 4 / -1; grid-row: 1; font-size: calc(clamp(3.2rem, 9vw, 8.5rem) * var(--h-scale)); font-weight: var(--h-weight); line-height: 0.95; letter-spacing: -0.045em; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+    .row .n { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: var(--mono-tracking); color: var(--accent); line-height: 1.6; }
+    .row .kind { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: var(--mono-tracking); text-transform: uppercase; color: var(--text); line-height: 1.6; }
+    .row a:hover .nm { transform: translateX(var(--space-28)); }
+    .row a:focus-visible { outline: none; }
+    .row a:focus-visible .nm { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+    .row a:active .nm { opacity: 0.6; }
+    @media (prefers-reduced-motion: reduce) { .row .nm { transition: none; } .row a:hover .nm { transform: none; } }
 
-    .links .li { align-items: center; gap: var(--space-28); padding: var(--space-20) 0; }
-    .links .n { min-width: var(--space-28); }
-    .links .t { display: flex; flex-direction: column; gap: var(--space-8); font-size: var(--fs-primary); font-weight: var(--h-weight); letter-spacing: var(--h-tracking); line-height: var(--h-lh); }
-    .links .u { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: var(--mono-tracking); text-transform: uppercase; font-weight: 400; color: var(--sub); }
-    .links .new { color: var(--accent); margin-left: var(--space-8); }
-    .links .s { font-size: var(--fs-mono); }
-    .links a.li:active .t, .links a.li:active .n, .links a.li:active .s { opacity: 0.6; }
-
-
+    /* On a phone the number and labels stack above the name, as they do beside it on desktop (Jen, 2026-12-17) */
     @media (max-width: 680px) {
-      .links-grid { grid-template-columns: 1fr; }
-      .links { grid-column: 1 / -1; }
-      .links .li { gap: var(--space-16); }
-      .links .n { min-width: var(--space-16); }
-      .links .t { font-size: var(--fs-secondary); font-weight: var(--s-weight); letter-spacing: var(--s-tracking); line-height: 1.2; gap: var(--space-4); }
+      .row a { grid-template-columns: 1fr; row-gap: var(--space-8); padding: var(--space-20) 0; }
+      .row .side { grid-column: 1 / -1; padding: 0; }
+      .row .nm { grid-column: 1 / -1; grid-row: 2; font-size: calc(2.9rem * var(--h-scale)); }
     }
   </style>
 </head>
@@ -54,17 +54,15 @@
       </div>
     </section>
 
-    <div class="links-grid">
-
-    <nav class="links" aria-label="Links">
-      <p class="list-label">Links</p>
-      <hr class="div">
-      <a class="li" href="/playground/closet/"><span class="n">01</span><span class="t">My closet kit.<span class="u">jenmurse.com/playground/closet<span class="new">New</span></span></span><span class="s">↗</span></a>
-      <a class="li" href="/"><span class="n">02</span><span class="t">My work.<span class="u">jenmurse.com</span></span><span class="s">↗</span></a>
-      <a class="li" href="https://jensstash.com/"><span class="n">03</span><span class="t">My stash.<span class="u">jensstash.com</span></span><span class="s">↗</span></a>
-      <a class="li" href="https://jensstash.substack.com/"><span class="n">04</span><span class="t">My Substack.<span class="u">jensstash.substack.com</span></span><span class="s">↗</span></a>
+    <nav aria-label="Links">
+      <ol class="index">
+        <li class="row"><a href="https://www.withstudiolo.com/?from=instagram"><span class="side"><span class="n">01</span><span class="kind">Mac app</span><span class="kind">withstudiolo.com</span></span><span class="nm">Studiolo</span></a></li>
+        <li class="row"><a href="/playground/closet/"><span class="side"><span class="n">02</span><span class="kind">Claude skill</span><span class="kind">jenmurse.com</span></span><span class="nm">Closet kit</span></a></li>
+        <li class="row"><a href="/"><span class="side"><span class="n">03</span><span class="kind">Design work</span><span class="kind">jenmurse.com</span></span><span class="nm">Portfolio</span></a></li>
+        <li class="row"><a href="https://jensstash.com/"><span class="side"><span class="n">04</span><span class="kind">Gifts and finds</span><span class="kind">jensstash.com</span></span><span class="nm">Jen’s stash</span></a></li>
+        <li class="row"><a href="https://jensstash.substack.com/"><span class="side"><span class="n">05</span><span class="kind">Newsletter</span><span class="kind">substack.com</span></span><span class="nm">Substack</span></a></li>
+      </ol>
     </nav>
-    </div>
 
 
   </div>
