@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Closet kit — Jen Murse</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/playground.css">
+</head>
+<body>
+  <div id="cursor" aria-hidden="true"></div>
+
+  <div class="page">
+
+    <header class="hero-grid top-nav">
+      <div class="hero-left">
+        <a href="/" class="wordmark" aria-label="Jen Murse — home">Jen Murse</a>
+        <a href="/playground/" class="crumb">Playground</a>
+      </div>
+    </header>
+
+    <section class="section" aria-labelledby="h-kit">
+      <h2 class="list-label" id="h-kit">Closet kit</h2>
+      <div class="prose">
+        <p>Your download should start in a moment. If it doesn’t, <a id="kit" href="/playground/closet/closet-kit.zip" download>download the kit here</a>.</p>
+        <p><a href="/playground/closet/#make">Back to the steps</a></p>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Jen Murse</span>
+    </footer>
+
+  </div>
+
+  <script src="/main.js"></script>
+  <script>
+    // Each view of this page is one kit download in Vercel Analytics.
+    // Give the analytics script a beat to send the view, then start the zip.
+    addEventListener('load', () => setTimeout(() => { location.href = document.getElementById('kit').href; }, 600));
+  </script>
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
