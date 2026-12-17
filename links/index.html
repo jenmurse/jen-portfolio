@@ -42,7 +42,8 @@
 
     /* On a phone the number and labels stack above the name, as they do beside it on desktop (Jen, 2026-12-17) */
     @media (max-width: 680px) {
-      .play-top { grid-template-columns: 1fr; }
+      .play-top { grid-template-columns: 1fr; margin-top: var(--space-28); }   /* a phone's tighter top (Jen, 2026-12-17) */
+      .index { margin-top: var(--space-40); }
       .play-arrow, .play-intro { grid-column: 1 / -1; grid-row: auto; } .play-intro { margin-top: var(--space-8); max-width: none; }
       .row a { grid-template-columns: 1fr; row-gap: var(--space-8); padding: var(--space-20) 0; }
       .row .side { grid-column: 1 / -1; padding: 0; }

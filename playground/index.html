@@ -87,7 +87,8 @@
     @media (hover: none), (max-width: 680px) {
       .inline-piece.pk-un { width: 100%; } .inline-piece.pk-gm { width: 100%; box-shadow: none; } .inline-piece.pk-cobo { box-shadow: none; } .inline-piece.pk-cl { width: 100%; box-shadow: none; }
       .peek { display: none; }
-      .play-top { grid-template-columns: 1fr; }
+      .play-top { grid-template-columns: 1fr; margin-top: var(--space-28); }   /* a phone's tighter top (Jen, 2026-12-17) */
+      .index { margin-top: var(--space-40); }
       .play-arrow, .play-intro { grid-column: 1 / -1; grid-row: auto; } .play-intro { margin-top: var(--space-8); max-width: none; }
       .row a { grid-template-columns: 1fr auto; row-gap: var(--space-8); }
       .row .side { grid-column: 1 / -1; padding: 0; }   /* number and labels stacked above the name, as on desktop (Jen, 2026-12-17) */
