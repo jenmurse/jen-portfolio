@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Links — Jen Murse</title>
+  <meta name="description" content="Jen Murse: the closet kit, my work, my stash and my Substack.">
+  <meta property="og:title" content="Jen Murse">
+  <meta property="og:description" content="The closet kit, my work, my stash and my Substack.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://jenmurse.com/OG_image_jen_murse.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    /* the homepage's grid at every size: the wordmark in the first three columns, the line and the links in the other nine.
+       Every size and space comes from the tokens in styles.css */
+    .page { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+    .links-grid { display: grid; grid-template-columns: var(--grid); gap: 0 var(--gutter); align-items: start; }
+    .links { grid-column: 4 / -1; }
+
+    .links .li { align-items: center; gap: var(--space-28); padding: var(--space-20) 0; }
+    .links .n { min-width: var(--space-28); }
+    .links .t { display: flex; flex-direction: column; gap: var(--space-8); font-size: var(--fs-primary); font-weight: var(--h-weight); letter-spacing: var(--h-tracking); line-height: var(--h-lh); }
+    .links .u { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: var(--mono-tracking); text-transform: uppercase; font-weight: 400; color: var(--sub); }
+    .links .new { color: var(--accent); margin-left: var(--space-8); }
+    .links .s { font-size: var(--fs-mono); }
+    .links a.li:active .t, .links a.li:active .n, .links a.li:active .s { opacity: 0.6; }
+
+
+    @media (max-width: 680px) {
+      .links-grid { grid-template-columns: 1fr; }
+      .links { grid-column: 1 / -1; }
+      .links .li { gap: var(--space-16); }
+      .links .n { min-width: var(--space-16); }
+      .links .t { font-size: var(--fs-secondary); font-weight: var(--s-weight); letter-spacing: var(--s-tracking); line-height: 1.2; gap: var(--space-4); }
+    }
+  </style>
+</head>
+<body>
+  <div id="cursor" aria-hidden="true"></div>
+
+  <div class="page">
+
+    <section class="hero-grid" aria-label="About">
+      <div class="hero-left">
+        <a href="/" class="wordmark" aria-label="Jen Murse — home">Jen Murse</a>
+      </div>
+      <div class="hero-right">
+        <p class="hero-secondary">Links from @jenmurse.</p>
+      </div>
+    </section>
+
+    <div class="links-grid">
+
+    <nav class="links" aria-label="Links">
+      <p class="list-label">Links</p>
+      <hr class="div">
+      <a class="li" href="/playground/closet/"><span class="n">01</span><span class="t">My closet kit.<span class="u">jenmurse.com/playground/closet<span class="new">New</span></span></span><span class="s">↗</span></a>
+      <a class="li" href="/"><span class="n">02</span><span class="t">My work.<span class="u">jenmurse.com</span></span><span class="s">↗</span></a>
+      <a class="li" href="https://jensstash.com/"><span class="n">03</span><span class="t">My stash.<span class="u">jensstash.com</span></span><span class="s">↗</span></a>
+      <a class="li" href="https://jensstash.substack.com/"><span class="n">04</span><span class="t">My Substack.<span class="u">jensstash.substack.com</span></span><span class="s">↗</span></a>
+    </nav>
+    </div>
+
+
+  </div>
+
+  <script src="/main.js"></script>
+  <!-- Vercel Web Analytics: counts visits to this page; each tap lands on a page that counts too -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
